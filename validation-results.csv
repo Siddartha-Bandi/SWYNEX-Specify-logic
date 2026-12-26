@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,"Normal input (all active: reset=0, enable=1, input_a=1, input_b=1)",1,1,PASS,Checked against practice-data.csv row T08 and verified with Y = (~reset) & enable & input_a & input_b.
+T02,"Missing or empty input (synthetic edge case: reset=0, enable=1, input_a=blank, input_b=1)",INVALID / Safe output 0,INVALID / Safe output 0,PASS,Non-binary input flagged during validation check; fail-safe rule defaults output to 0 instead of an unknown state.
+T03,"Constraint violation / Reset override (reset=1, enable=1, input_a=1, input_b=1)",0,0,PASS,Active-high reset overrides enable and both data inputs; matches practice-data.csv row T16.
+T04,"Disabled controller check (synthetic extra: reset=0, enable=0, input_a=1, input_b=1)",0,0,PASS,"With enable=0, output stays gated at 0 even when both inputs are high; matches practice-data.csv row T04."
