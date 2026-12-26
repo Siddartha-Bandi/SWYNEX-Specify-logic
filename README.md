@@ -25,6 +25,7 @@ Looking through all 16 combinations in `practice-data.csv`, the output is `1` in
 
 ```text
 Y = (~reset) & enable & input_a & input_b
+```
 
 The output turns ON (`1`) only when `reset` is OFF (`0`), `enable` is ON (`1`), and both `input_a` and `input_b` are ON (`1`).
 
