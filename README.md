@@ -23,7 +23,8 @@ All input data comes from the synthetic dataset `practice-data.csv` (16 rows, `T
 ## 2. Boolean Equation
 Looking through all 16 combinations in `practice-data.csv`, the output is `1` in only **one row (`T08`)**. That means the controller acts as a **gated 2-input AND with an active-high reset override**:
 
-$$Y = \overline{\text{reset}} \cdot \text{enable} \cdot \text{input\_a} \cdot \text{input\_b}$$
+```text
+Y = (~reset) & enable & input_a & input_b
 
 The output turns ON (`1`) only when `reset` is OFF (`0`), `enable` is ON (`1`), and both `input_a` and `input_b` are ON (`1`).
 
